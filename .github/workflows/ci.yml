@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "upgrade/**"
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Build ZeroPerl and ExifTool
+        run: docker build --progress=plain -t zeroperl-ci .
+
+      - name: Extract artifacts
+        run: |
+          mkdir -p output
+          docker run --rm -v "${PWD}/output:/output" zeroperl-ci \
+            cp -r /artifacts/. /output/
+
+      - name: Verify ExifTool 13.59
+        run: |
+          test -s output/exiftool.min.pl
+          test -s output/zeroperl.wasm
+          grep -Fq "13.59" output/exiftool.min.pl
+          grep -aFq "13.59" output/zeroperl.wasm
