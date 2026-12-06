@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-EXIFTOOL_VERSION="${EXIFTOOL_VERSION:-13.59}"
+EXIFTOOL_VERSION="${EXIFTOOL_VERSION:-13.65}"
 NATIVE_DIR="${NATIVE_DIR:-/build/native}"
 REPO_DIR="${REPO_DIR:-/build/repo}"
 EXIFTOOL_ARCHIVE_URL="${EXIFTOOL_ARCHIVE_URL:-https://github.com/exiftool/exiftool/archive/refs/tags/${EXIFTOOL_VERSION}.tar.gz}"
