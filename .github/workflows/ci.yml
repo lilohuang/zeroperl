@@ -24,9 +24,9 @@ jobs:
           docker run --rm -v "${PWD}/output:/output" zeroperl-ci \
             cp -r /artifacts/. /output/
 
-      - name: Verify ExifTool 13.59
+      - name: Verify ExifTool 13.65
         run: |
           test -s output/exiftool.min.pl
           test -s output/zeroperl.wasm
-          grep -Fq "13.59" output/exiftool.min.pl
-          grep -aFq "13.59" output/zeroperl.wasm
+          grep -Fq "13.65" output/exiftool.min.pl
+          grep -aFq "13.65" output/zeroperl.wasm
